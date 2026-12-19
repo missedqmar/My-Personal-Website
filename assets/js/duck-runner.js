@@ -34,13 +34,6 @@
   // Duck cosmetics
   const cosmetics = { hat: Math.random() < 0.25 };
 
-  // Canvas sizing
-  const resize = () => {
-    const w = Math.min(window.innerWidth * 0.92, 1100);
-    canvas.width = w;
-    canvas.height = w / 3; // 1200/400 ratio
-  };
-
   /* Factory functions */
   const generateItems = (count, factory) => Array.from({ length: count }, factory);
 
@@ -75,8 +68,12 @@
 
   /* Game control */
   function jump() {
-    if (!started) started = true;
-    if (gameOver) return;
+    if (gameOver) reset();
+    if (!started) {
+      started = true;
+      lastTs = 0;
+      frameId = requestAnimationFrame(loop);
+    }
     if (duck.onGround) {
       duck.vy = C.GAME.JUMP;
       duck.onGround = false;
@@ -85,6 +82,7 @@
   }
 
   function reset() {
+    cancelAnimationFrame(frameId);
     started = gameOver = false;
     score = scoreAccum = 0;
     speedPPS = C.GAME.SPEED;
@@ -296,11 +294,11 @@
     ctx.fillText("Game Over.", canvas.width / 2, canvas.height / 2 - 8);
 
     ctx.font = "14px system-ui, sans-serif";
-    ctx.fillText("Press R to restart", canvas.width / 2, canvas.height / 2 + 16);
+    ctx.fillText("Tap or press R to restart", canvas.width / 2, canvas.height / 2 + 16);
   }
 
   /* ---------- Update & loop ---------- */
-  let lastTs = 0;
+  let lastTs = 0, frameId;
 
   function update(dt) {
     // Stop processing if game not active
@@ -382,28 +380,30 @@
   }
 
   function loop(ts) {
+    if (!started) return;
     if (!lastTs) lastTs = ts;
     const dt = Math.min((ts - lastTs) / 1000, 0.05);
     lastTs = ts;
 
     update(dt);
     draw(dt);
-    requestAnimationFrame(loop);
+    if (!gameOver) frameId = requestAnimationFrame(loop);
   }
 
-  // Initialize
-  resize();
-  window.addEventListener("resize", resize);
-  window.addEventListener("keydown", e => {
+  // Keep a fixed playfield. CSS scales it without changing jump or obstacle positions.
+  canvas.addEventListener("keydown", e => {
     if (e.code === "Space" || e.code === "ArrowUp") {
       e.preventDefault();
-      jump();
+      if (!e.repeat) jump();
     } else if (e.code === "KeyR") {
       reset();
     }
-  }, { passive: false });
-  canvas.addEventListener("pointerdown", jump);
+  });
+  canvas.addEventListener("pointerdown", () => {
+    canvas.focus({ preventScroll: true });
+    jump();
+  });
 
+  document.getElementById("game").hidden = false;
   reset();
-  requestAnimationFrame(loop);
 })();

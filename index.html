@@ -1,29 +1,24 @@
-<!DOCTYPE html>
-
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
-    integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Android, web and game projects by Marvin Astonitas Canedo, a computer science student at George Mason University.">
+  <title>Marvin Astonitas Canedo | Software portfolio</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/main.js" defer></script>
 </head>
-
-<body>
-  <header class="site-header container">
-    <nav class="nav" aria-label="Primary">
-      <a class="logo" href="index.html#home">Marvin A.C.</a>
-      <div class="nav-wrapper">
-        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteMenu">☰</button>
-        <ul id="siteMenu" class="nav-menu">
-          <li><a href="#about">About</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav aria-label="Primary">
+      <a class="logo" href="index.html">Marvin A.C.</a>
+      <a href="#about">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" hidden>
         <svg class="icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="5" />
-          <!-- SVG line elements to draw out sun(for animation): x1,y1 = starting point, x2,y2 = ending point -->
           <line x1="12" y1="1" x2="12" y2="3" />
           <line x1="12" y1="21" x2="12" y2="23" />
           <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
@@ -41,246 +36,58 @@
   </header>
 
   <main id="main">
-    <!-- ================= Duck Runner Game ================= -->
-    <section id="home" class="duck-hero" aria-label="Duck Runner Game">
-      <canvas id="duckCanvas" width="1200" height="400" aria-label="Runner game canvas"></canvas>
-      <button class="scroll-down" aria-label="Scroll to intro"
-        onclick="document.getElementById('intro').scrollIntoView({behavior:'smooth'})">↓</button>
+    <section id="about" class="intro">
+      <div id="intro">
+        <p class="eyebrow">Computer science &nbsp; / &nbsp; George Mason University</p>
+        <h1>Marvin Astonitas Canedo</h1>
+        <p>I build Android apps and web tools for things I do every day, from
+          planning scooter rides to tracking protein. I also make games in Unity.</p>
+        <p>I'm a senior graduating in spring 2027 and looking for my first software engineering role.</p>
+        <a class="primary" href="#projects">See my work ↓</a>
+        <a href="#contact">Contact me</a>
+      </div>
+      <img src="assets/img/profile.png" alt="Marvin Astonitas Canedo" width="1024" height="1024">
     </section>
 
-    <!-- ================= Intro Section with Side Profile ================= -->
-    <section id="intro" class="intro-strip container" aria-label="Intro">
-      <div class="intro-two-column">
-        <!-- Left column: Text content -->
-        <div class="intro-content card">
-          <div class="intro-header">
-            <h1 class="intro-name">Marvin Astonitas Canedo</h1>
-            <p class="intro-sub">Junior • Computer Science @ George Mason University</p>
-          </div>
-
-          <div class="intro-row">
-            <!-- About column -->
-            <div class="intro-col">
-              <h2 class="section-title">About Me</h2>
-              <p class="tight">
-                CS student passionate about game development and backend systems.
-                My technical foundation spans Unity game development, Flask/SQLAlchemy backends,
-                and low-level C systems programming with a focus on clean documentation.
-              </p>
-
-              <div class="intro-cta">
-                <a class="btn primary" href="#projects">View Projects</a>
-                <a href="assets/docs/resume.pdf" class="btn" target="_blank">Resume</a>
-              </div>
-            </div>
-
-            <!-- Skills column -->
-            <div class="intro-col">
-              <h3>Technical Skills</h3>
-              <div class="compact-skills">
-                <span class="skill-pill">Java</span>
-                <span class="skill-pill">C/C#</span>
-                <span class="skill-pill">HTML/CSS</span>
-                <span class="skill-pill">JavaScript</span>
-                <span class="skill-pill">Git</span>
-                <span class="skill-pill">Unity</span>
-                <span class="skill-pill">Flask</span>
-                <span class="skill-pill">SQLite</span>
-              </div>
-
-              <h3>Career Goals</h3>
-              <ul class="compact-list">
-                <li>Backend & game engine development roles</li>
-                <li>System architecture & API design</li>
-                <li>Clearance-eligible technical positions</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right column: Large profile image -->
-        <div class="profile-container card">
-          <img src="assets/img/profile.png" alt="Marvin Astonitas Canedo" class="profile-image">
-        </div>
+    <section id="projects">
+      <div class="section-heading">
+        <h2>Selected projects</h2>
+        <a href="projects.html">All projects →</a>
+      </div>
+      <div class="grid">
+      <article data-tags="mobile">
+        <p class="stack">Kotlin · Android · SQLite</p>
+        <h3>PEV Planner</h3>
+        <p>Will my scooter make it home? I built a trip planner that compares routes, estimates battery use and saves ride history on the device.</p>
+        <a href="https://github.com/missedqmar/PevPlanner" aria-label="View PEV Planner on GitHub">View code →</a>
+      </article>
+      <article data-tags="web">
+        <p class="stack">JavaScript · Tesseract.js · Cloudflare Workers</p>
+        <h3>PatriotFuel</h3>
+        <p>I built a tool that reads nutrition labels in the browser. You can review the extracted text, save foods and check meal totals.</p>
+        <a href="https://github.com/missedqmar/PatriotFuel" aria-label="View PatriotFuel on GitHub">View code →</a>
+      </article>
       </div>
     </section>
 
-    <!-- ================= Projects ================= -->
-    <section id="projects" class="section container">
-      <div class="section-header">
-        <h2>Projects</h2>
-        <div class="filters" role="group" aria-label="Filter projects by tag">
-          <button class="chip is-active" data-filter="all">All</button>
-          <button class="chip" data-filter="web">Web</button>
-          <button class="chip" data-filter="game">Game</button>
-          <button class="chip" data-filter="systems">Systems</button>
-          <button class="chip" data-filter="mobile">Mobile</button>
-        </div>
-      </div>
-
-      <div class="project-instructions">
-        <p>Select a project below to view details and media</p>
-      </div>
-
-      <div class="project-selector">
-        <ul class="project-titles">
-          <!-- populated by JS -->
-        </ul>
-      </div>
-
-      <div class="project-showcase">
-        <!-- Left side: Project info and images -->
-        <div class="project-info-container">
-          <!-- Project card -->
-          <div class="project-info">
-            <div id="currentProject" class="card project loading-placeholder">
-              <!-- populated by JS -->
-              <div class="loading-overlay">
-                <div class="loading-pulse"></div>
-              </div>
-            </div>
-            <div class="project-navigation">
-              <button class="project-nav prev" aria-label="Previous project">←</button>
-              <button class="project-nav next" aria-label="Next project">→</button>
-            </div>
-          </div>
-
-          <!-- Project images below project card -->
-          <div class="project-images-container">
-            <div class="project-images loading-placeholder">
-              <div class="loading-overlay">
-                <div class="loading-pulse"></div>
-              </div>
-              <img class="project-image" src="" alt="">
-              <img class="project-image" src="" alt="">
-              <img class="project-image" src="" alt="">
-
-              <!-- Image navigation buttons -->
-              <div class="image-navigation">
-                <button class="image-nav prev" aria-label="Previous image">←</button>
-                <button class="image-nav next" aria-label="Next image">→</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right side: Video showcase -->
-        <div class="project-media loading-placeholder">
-          <div class="loading-overlay">
-            <div class="loading-pulse"></div>
-          </div>
-          <div class="media-container">
-            <!-- Video only - populated project -->
-            <video id="projectVideo" class="project-video" controls muted>
-              <source src="" type="video/mp4">
-              Your browser does not support video playback.
-            </video>
-          </div>
-        </div>
-      </div>
-
-      <!-- Store all project data (hidden) -->
-      <div id="projectData" class="hidden">
-        <article class="card project" data-tags="game" data-id="were-ducked" data-video="assets/videos/were-ducked.mp4"
-          data-img1="assets/img/projects/were-ducked-1.png" data-img2="assets/img/projects/were-ducked-2.png"
-          data-img3="assets/img/projects/were-ducked-3.png">
-          <h3>We're Ducked (Unity)</h3>
-          <p class="muted">C# · Unity · Local co‑op</p>
-          <p class="tight">Low‑poly survival with dynamic weather, crafting, and tutorial UX. Implemented enemy AI and
-            triggers.</p>
-          <ul class="taglist">
-            <li>Unity</li>
-            <li>C#</li>
-          </ul>
-        </article>
-
-        <article class="card project" data-tags="web" data-id="outfitpartpicker"
-          data-video="assets/videos/outfitpartpicker.mp4" data-img1="assets/img/projects/outfitpartpicker-1.svg"
-          data-img2="assets/img/projects/outfitpartpicker-2.svg" data-img3="assets/img/projects/outfitpartpicker-3.svg">
-          <h3>OutfitPartPicker</h3>
-          <p class="muted">Flask · React · SQLAlchemy · SQLite</p>
-          <p class="tight">Mix &amp; match clothing into shareable outfits; modular models and unit‑tested logic.</p>
-          <ul class="taglist">
-            <li>Flask</li>
-            <li>React</li>
-            <li>SQL</li>
-          </ul>
-        </article>
-
-        <article class="card project" data-tags="mobile web" data-id="commutecompanion"
-          data-video="assets/videos/commutecompanion.mp4" data-img1="assets/img/projects/commutecompanion-1.svg"
-          data-img2="assets/img/projects/commutecompanion-2.svg" data-img3="assets/img/projects/commutecompanion-3.svg">
-          <h3>CommuteCompanion</h3>
-          <p class="muted">.NET client · Flask API · Postgres</p>
-          <p class="tight">Ride tracker for an e‑scooter with battery logging and Dockerized persistence.</p>
-          <ul class="taglist">
-            <li>.NET</li>
-            <li>Flask</li>
-          </ul>
-        </article>
-
-        <article class="card project" data-tags="systems" data-id="hiy-task-manager"
-          data-video="assets/videos/hiy-task-manager.mp4" data-img1="assets/img/projects/hiy-task-manager-1.svg"
-          data-img2="assets/img/projects/hiy-task-manager-2.svg" data-img3="assets/img/projects/hiy-task-manager-3.svg">
-          <h3>HIY Task Manager Shell</h3>
-          <p class="muted">C · Unix · Signals</p>
-          <p class="tight">Job control and robust <code>SIGCHLD</code>/<code>SIGINT</code> handling to avoid zombies.
-          </p>
-          <ul class="taglist">
-            <li>C</li>
-            <li>Systems</li>
-          </ul>
-        </article>
-
-        <article class="card project" data-tags="systems" data-id="motifsearch"
-          data-video="assets/videos/motifsearch.mp4" data-img1="assets/img/projects/motifsearch-1.svg"
-          data-img2="assets/img/projects/motifsearch-2.svg" data-img3="assets/img/projects/motifsearch-3.svg">
-          <h3>MotifSearch (DNA)</h3>
-          <p class="muted">C · Strings · 2D arrays</p>
-          <p class="tight">Sliding‑window search for short DNA tokens with safe I/O (<code>fgets</code>,
-            <code>sscanf</code>).
-          </p>
-          <ul class="taglist">
-            <li>C</li>
-            <li>Algorithms</li>
-          </ul>
-        </article>
-      </div>
-
-      <p class="muted" style="margin-top: 1rem">
-        More details on the <a href="projects.html">Projects page</a>.
-      </p>
+    <section id="skills">
+      <h2>Tools I use</h2>
+      <p>Java, Kotlin, C, C#, Python, JavaScript, HTML, CSS, Flask, SQLite, Unity and Git</p>
     </section>
 
-    <!-- ================= Contact ================= -->
-    <section id="contact" class="section container">
-      <h2>Contact</h2>
-      <div class="contact-grid">
-        <a class="card contact-card" href="mailto:MarvinAstonitas@gmail.com" aria-label="Email">
-          <i class="fa-solid fa-envelope fa-2x"></i>
-          <h3>Email</h3>
-          <p class="muted">MarvinAstonitas@gmail.com</p>
-        </a>
-
-        <a class="card contact-card" href="https://github.com/missedqmar" target="_blank" rel="noopener"
-          aria-label="GitHub">
-          <i class="fa-brands fa-github fa-2x"></i>
-          <h3>GitHub</h3>
-          <p class="muted">github.com/missedqmar</p>
-        </a>
-
-        <a class="card contact-card" href="https://linkedin.com/in/MarvinAstonitas" target="_blank" rel="noopener"
-          aria-label="LinkedIn">
-          <i class="fa-brands fa-linkedin fa-2x"></i>
-          <h3>LinkedIn</h3>
-          <p class="muted">linkedin.com/in/MarvinAstonitas</p>
-        </a>
-      </div>
+    <section aria-labelledby="runner" hidden id="game">
+      <h2 id="runner">Duck Runner</h2>
+      <p id="controls">Tap the game or focus it and press Space or ↑ to jump. Tap after a crash or press R to restart.</p>
+      <canvas id="duckCanvas" width="960" height="320" tabindex="0" aria-label="Duck Runner game" aria-describedby="controls"></canvas>
     </section>
+    <script src="assets/js/duck-runner.js" defer></script>
   </main>
 
-  <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/duck-runner.js" defer></script>
+  <footer id="contact">
+    <h2>Get in touch</h2>
+    <a href="mailto:MarvinAstonitas@gmail.com">Email me</a>
+    <a href="https://github.com/missedqmar">GitHub</a>
+    <a href="https://linkedin.com/in/MarvinAstonitas">LinkedIn</a>
+  </footer>
 </body>
-
 </html>
